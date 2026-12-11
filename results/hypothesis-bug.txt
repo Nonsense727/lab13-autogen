@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/macbook/MUST/Softwarequality asurance & testing/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 17 items
+
+tests_hypothesis/test_properties.py .............F...                    [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_total_score_lab_error_contract ______________________
+
+    @given(
+>       att=att_ok,
+                   ^
+        lab_bad=st.one_of(st.integers(-20, -1), st.integers(41, 100)),
+        quiz1=quiz_ok, quiz2=quiz_ok, exam=exam_ok,
+    )
+
+tests_hypothesis/test_properties.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+att = 0, lab_bad = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @given(
+        att=att_ok,
+        lab_bad=st.one_of(st.integers(-20, -1), st.integers(41, 100)),
+        quiz1=quiz_ok, quiz2=quiz_ok, exam=exam_ok,
+    )
+    def test_total_score_lab_error_contract(att, lab_bad, quiz1, quiz2, exam):
+        # Type: error contract, lab field.
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_lab_error_contract(
+E           # The test always failed when commented parts were varied together.
+E           att=0,  # or any other generated value
+E           lab_bad=41,
+E           quiz1=0,  # or any other generated value
+E           quiz2=0,  # or any other generated value
+E           exam=0,  # or any other generated value
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /Users/macbook/MUST/Softwarequality asurance & testing/Lab13/lab13-autogen/calc.py:64
+
+tests_hypothesis/test_properties.py:180: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-11--dc5fd6f8.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_lab_error_contract
+========================= 1 failed, 16 passed in 1.00s =========================
