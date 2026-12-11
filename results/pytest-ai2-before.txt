@@ -1,0 +1,216 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/macbook/MUST/Softwarequality asurance & testing/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 34 items
+
+tests_ai2/test_calc.py ...........FFFF..F.F...F..........                [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_gpa[scores0-3.0] _____________________________
+
+scores = ['A', 'B', 'C'], expected = 3.0
+
+    @pytest.mark.parametrize("scores,expected", [
+        (["A","B","C"], 3.0),  # (4+3+2)/3 = 3
+        (["A","A"], 4.0),      # (4+4)/2 = 4
+        (["F","F","F","F"], 0.0),
+        (["D","C","B","A"], 2.5),  # (1+2+3+4)/4 = 2.5
+    ])
+    def test_gpa(scores, expected):
+>       assert gpa(scores) == expected
+               ^^^^^^^^^^^
+
+tests_ai2/test_calc.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+____________________________ test_gpa[scores1-4.0] _____________________________
+
+scores = ['A', 'A'], expected = 4.0
+
+    @pytest.mark.parametrize("scores,expected", [
+        (["A","B","C"], 3.0),  # (4+3+2)/3 = 3
+        (["A","A"], 4.0),      # (4+4)/2 = 4
+        (["F","F","F","F"], 0.0),
+        (["D","C","B","A"], 2.5),  # (1+2+3+4)/4 = 2.5
+    ])
+    def test_gpa(scores, expected):
+>       assert gpa(scores) == expected
+               ^^^^^^^^^^^
+
+tests_ai2/test_calc.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+____________________________ test_gpa[scores2-0.0] _____________________________
+
+scores = ['F', 'F', 'F', 'F'], expected = 0.0
+
+    @pytest.mark.parametrize("scores,expected", [
+        (["A","B","C"], 3.0),  # (4+3+2)/3 = 3
+        (["A","A"], 4.0),      # (4+4)/2 = 4
+        (["F","F","F","F"], 0.0),
+        (["D","C","B","A"], 2.5),  # (1+2+3+4)/4 = 2.5
+    ])
+    def test_gpa(scores, expected):
+>       assert gpa(scores) == expected
+               ^^^^^^^^^^^
+
+tests_ai2/test_calc.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'F'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+____________________________ test_gpa[scores3-2.5] _____________________________
+
+scores = ['D', 'C', 'B', 'A'], expected = 2.5
+
+    @pytest.mark.parametrize("scores,expected", [
+        (["A","B","C"], 3.0),  # (4+3+2)/3 = 3
+        (["A","A"], 4.0),      # (4+4)/2 = 4
+        (["F","F","F","F"], 0.0),
+        (["D","C","B","A"], 2.5),  # (1+2+3+4)/4 = 2.5
+    ])
+    def test_gpa(scores, expected):
+>       assert gpa(scores) == expected
+               ^^^^^^^^^^^
+
+tests_ai2/test_calc.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'D'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_______________________ test_scholarship[3.8-14-False-0] _______________________
+
+gpa_val = 3.8, credits = 14, violation = False, expected = 0
+
+    @pytest.mark.parametrize("gpa_val,credits,violation,expected", [
+        (3.8, 15, False, 100),
+        (3.8, 14, False, 0),
+        (3.5, 12, False, 70),
+        (3.5, 11, False, 0),
+        (3.2, 10, False, 50),
+        (2.9, 5, False, 0),
+        (3.8, 15, True, 0),
+        (4.0, 0, False, 0),
+    ])
+    def test_scholarship(gpa_val, credits, violation, expected):
+>       assert scholarship(gpa_val, credits, violation) == expected
+E       assert 70 == 0
+E        +  where 70 = scholarship(3.8, 14, False)
+
+tests_ai2/test_calc.py:59: AssertionError
+_______________________ test_scholarship[3.5-11-False-0] _______________________
+
+gpa_val = 3.5, credits = 11, violation = False, expected = 0
+
+    @pytest.mark.parametrize("gpa_val,credits,violation,expected", [
+        (3.8, 15, False, 100),
+        (3.8, 14, False, 0),
+        (3.5, 12, False, 70),
+        (3.5, 11, False, 0),
+        (3.2, 10, False, 50),
+        (2.9, 5, False, 0),
+        (3.8, 15, True, 0),
+        (4.0, 0, False, 0),
+    ])
+    def test_scholarship(gpa_val, credits, violation, expected):
+>       assert scholarship(gpa_val, credits, violation) == expected
+E       assert 50 == 0
+E        +  where 50 = scholarship(3.5, 11, False)
+
+tests_ai2/test_calc.py:59: AssertionError
+_______________________ test_scholarship[4.0-0-False-0] ________________________
+
+gpa_val = 4.0, credits = 0, violation = False, expected = 0
+
+    @pytest.mark.parametrize("gpa_val,credits,violation,expected", [
+        (3.8, 15, False, 100),
+        (3.8, 14, False, 0),
+        (3.5, 12, False, 70),
+        (3.5, 11, False, 0),
+        (3.2, 10, False, 50),
+        (2.9, 5, False, 0),
+        (3.8, 15, True, 0),
+        (4.0, 0, False, 0),
+    ])
+    def test_scholarship(gpa_val, credits, violation, expected):
+>       assert scholarship(gpa_val, credits, violation) == expected
+E       assert 50 == 0
+E        +  where 50 = scholarship(4.0, 0, False)
+
+tests_ai2/test_calc.py:59: AssertionError
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.14-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_gpa[scores0-3.0] - TypeError: '<' not sup...
+FAILED tests_ai2/test_calc.py::test_gpa[scores1-4.0] - TypeError: '<' not sup...
+FAILED tests_ai2/test_calc.py::test_gpa[scores2-0.0] - TypeError: '<' not sup...
+FAILED tests_ai2/test_calc.py::test_gpa[scores3-2.5] - TypeError: '<' not sup...
+FAILED tests_ai2/test_calc.py::test_scholarship[3.8-14-False-0] - assert 70 == 0
+FAILED tests_ai2/test_calc.py::test_scholarship[3.5-11-False-0] - assert 50 == 0
+FAILED tests_ai2/test_calc.py::test_scholarship[4.0-0-False-0] - assert 50 == 0
+========================= 7 failed, 27 passed in 0.16s =========================
