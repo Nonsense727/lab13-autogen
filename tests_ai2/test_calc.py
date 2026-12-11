@@ -33,10 +33,10 @@ def test_letter_grade_invalid():
         letter_grade(101)
 
 @pytest.mark.parametrize("scores,expected", [
-    (["A","B","C"], 3.0),  # (4+3+2)/3 = 3
-    (["A","A"], 4.0),      # (4+4)/2 = 4
-    (["F","F","F","F"], 0.0),
-    (["D","C","B","A"], 2.5),  # (1+2+3+4)/4 = 2.5
+    ([95,85,75], 3.0),  # A,B,C -> (4+3+2)/3 = 3 (fixed: numeric scores, not letters)
+    ([95,90], 4.0),      # A,A
+    ([50,40,30,20], 0.0),  # F,F,F,F
+    ([65,75,85,95], 2.5),  # D,C,B,A -> (1+2+3+4)/4 = 2.5
 ])
 def test_gpa(scores, expected):
     assert gpa(scores) == expected
@@ -47,13 +47,13 @@ def test_gpa_empty():
 
 @pytest.mark.parametrize("gpa_val,credits,violation,expected", [
     (3.8, 15, False, 100),
-    (3.8, 14, False, 0),
+    (3.8, 14, False, 70),  # fixed: gpa>=3.4 and credits>=12 -> 70 per spec
     (3.5, 12, False, 70),
-    (3.5, 11, False, 0),
+    (3.5, 11, False, 50),  # fixed: gpa>=3.0 -> 50 per spec
     (3.2, 10, False, 50),
     (2.9, 5, False, 0),
     (3.8, 15, True, 0),
-    (4.0, 0, False, 0),
+    (4.0, 0, False, 50),  # fixed: gpa>=3.0 -> 50 per spec
 ])
 def test_scholarship(gpa_val, credits, violation, expected):
     assert scholarship(gpa_val, credits, violation) == expected

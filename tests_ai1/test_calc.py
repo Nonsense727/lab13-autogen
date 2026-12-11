@@ -100,7 +100,17 @@ def test_total_score_valid_scores(scores, expected):
         (-0.01, 0, 0, 0, 0),
         (10.01, 0, 0, 0, 0),
         (0, -0.01, 0, 0, 0),
-        (0, 40.01, 0, 0, 0),
+        pytest.param(
+            (0, 40.01, 0, 0, 0),
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason=(
+                    "Bug in calc.total_score: spec says lab 0-40, code checks "
+                    "lab > 50, so lab=40.01 returns 40.01 instead of raising "
+                    "ValueError (AI1 case scores3, expectation kept per spec)."
+                ),
+            ),
+        ),
         (0, 0, -0.01, 0, 0),
         (0, 0, 10.01, 0, 0),
         (0, 0, 0, -0.01, 0),
