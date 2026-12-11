@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/macbook/MUST/Softwarequality asurance & testing/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 59 items
+
+tests_ai1/test_calc.py ......................................x.......... [ 83%]
+.FFF......                                                               [100%]
+
+=================================== FAILURES ===================================
+_______ test_letter_grade_decimal_values_just_below_thresholds[59.999-D] _______
+
+score = 59.999, expected = 'D'
+
+    @pytest.mark.parametrize(
+        ("score", "expected"),
+        [
+            (59.999, "D"),
+            (69.999, "C"),
+            (79.999, "B"),
+            (89.999, "B"),
+        ],
+    )
+    def test_letter_grade_decimal_values_just_below_thresholds(score, expected):
+>       assert calc.letter_grade(score) == expected
+E       AssertionError: assert 'F' == 'D'
+E         
+E         - D
+E         + F
+
+tests_ai1/test_calc.py:154: AssertionError
+_______ test_letter_grade_decimal_values_just_below_thresholds[69.999-C] _______
+
+score = 69.999, expected = 'C'
+
+    @pytest.mark.parametrize(
+        ("score", "expected"),
+        [
+            (59.999, "D"),
+            (69.999, "C"),
+            (79.999, "B"),
+            (89.999, "B"),
+        ],
+    )
+    def test_letter_grade_decimal_values_just_below_thresholds(score, expected):
+>       assert calc.letter_grade(score) == expected
+E       AssertionError: assert 'D' == 'C'
+E         
+E         - C
+E         + D
+
+tests_ai1/test_calc.py:154: AssertionError
+_______ test_letter_grade_decimal_values_just_below_thresholds[79.999-B] _______
+
+score = 79.999, expected = 'B'
+
+    @pytest.mark.parametrize(
+        ("score", "expected"),
+        [
+            (59.999, "D"),
+            (69.999, "C"),
+            (79.999, "B"),
+            (89.999, "B"),
+        ],
+    )
+    def test_letter_grade_decimal_values_just_below_thresholds(score, expected):
+>       assert calc.letter_grade(score) == expected
+E       AssertionError: assert 'C' == 'B'
+E         
+E         - B
+E         + C
+
+tests_ai1/test_calc.py:154: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_letter_grade_decimal_values_just_below_thresholds[59.999-D]
+FAILED tests_ai1/test_calc.py::test_letter_grade_decimal_values_just_below_thresholds[69.999-C]
+FAILED tests_ai1/test_calc.py::test_letter_grade_decimal_values_just_below_thresholds[79.999-B]
+=================== 3 failed, 55 passed, 1 xfailed in 0.13s ====================

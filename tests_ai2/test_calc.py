@@ -96,3 +96,29 @@ def test_total_score_invalid_exam():
         total_score(0, 0, 0, 0, -1)
     with pytest.raises(ValueError):
         total_score(0, 0, 0, 0, 31)
+
+# --- Iteration 2 (appended AI block, see prompts/) ---
+@pytest.mark.parametrize("att,lab,quiz1,quiz2,exam,exc", [
+    (11, 0, 0, 0, 0, ValueError),
+    (0, 41, 0, 0, 0, ValueError),
+    (0, 0, 11, 0, 0, ValueError),
+    (0, 0, 0, 11, 0, ValueError),
+    (0, 0, 0, 0, 31, ValueError),
+])
+def test_total_score_invalid_above_max(att, lab, quiz1, quiz2, exam, exc):
+    if exc is ValueError:
+        with pytest.raises(ValueError):
+            total_score(att, lab, quiz1, quiz2, exam)
+    else:
+        assert total_score(att, lab, quiz1, quiz2, exam) == exc
+
+
+@pytest.mark.parametrize("att,lab,quiz1,quiz2,exam,expected", [
+    (10, 0, 0, 0, 0, 10),
+    (0, 40, 0, 0, 0, 40),
+    (0, 0, 10, 0, 0, 10),
+    (0, 0, 0, 10, 0, 10),
+    (0, 0, 0, 0, 30, 30),
+])
+def test_total_score_max_cases(att, lab, quiz1, quiz2, exam, expected):
+    assert total_score(att, lab, quiz1, quiz2, exam) == expected

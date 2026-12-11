@@ -122,3 +122,47 @@ def test_total_score_valid_scores(scores, expected):
 def test_total_score_rejects_values_outside_component_ranges(scores):
     with pytest.raises(ValueError):
         calc.total_score(*scores)
+
+# --- Iteration 2 (appended AI block, see prompts/) ---
+import pytest
+
+
+@pytest.mark.parametrize(
+    ("scores", "expected"),
+    [
+        ((10, 0, 0, 0, 0), 10),
+        ((0, 40, 0, 0, 0), 40),
+        ((0, 0, 10, 0, 0), 10),
+        ((0, 0, 0, 10, 0), 10),
+        ((0, 0, 0, 0, 30), 30),
+    ],
+)
+def test_total_score_component_maxima_in_isolation(scores, expected):
+    assert calc.total_score(*scores) == expected
+
+
+@pytest.mark.parametrize(
+    ("score", "expected"),
+    [
+        (59.999, "D"),
+        (69.999, "C"),
+        (79.999, "B"),
+        (89.999, "B"),
+    ],
+)
+def test_letter_grade_decimal_values_just_below_thresholds(score, expected):
+    assert calc.letter_grade(score) == expected
+
+
+@pytest.mark.parametrize(
+    ("gpa_val", "credits", "has_violation", "expected"),
+    [
+        (0, 0, False, 0),
+        (4, 0, False, 50),
+        (3.8, 12, False, 70),
+        (3.4, 15, False, 70),
+        (3.8, 15, True, 0),
+    ],
+)
+def test_scholarship_exact_boundaries(gpa_val, credits, has_violation, expected):
+    assert calc.scholarship(gpa_val, credits, has_violation) == expected
