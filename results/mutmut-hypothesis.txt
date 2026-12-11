@@ -1,0 +1,53 @@
+/Users/macbook/MUST/Softwarequality asurance & testing/Lab13/lab13-autogen/venv/lib/python3.12/site-packages/mutmut/configuration.py:189: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
+⠋ Generating mutants
+    done in 147ms (1 files mutated, 0 ignored, 0 unmodified)
+⠙ Running stats     ⠹ Running stats⠸ Running stats⠼ Running stats⠴ Running stats
+    done
+⠦ Running clean tests⠧ Running clean tests⠇ Running clean tests
+    done
+⠏ Running forced fail test⠋ Running forced fail test
+    done
+Running mutation testing
+⠙ 0/107  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0⠹ 2/107  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0⠸ 7/107  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0⠼ 15/107  🎉 10 🫥 0  ⏰ 0  🤔 0  🙁 5  🔇 0  🧙 0⠴ 21/107  🎉 13 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0⠦ 27/107  🎉 19 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0⠧ 31/107  🎉 21 🫥 0  ⏰ 0  🤔 0  🙁 10  🔇 0  🧙 0⠇ 35/107  🎉 24 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0⠏ 40/107  🎉 29 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0⠋ 45/107  🎉 34 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0⠙ 50/107  🎉 36 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0⠹ 58/107  🎉 41 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0⠸ 62/107  🎉 44 🫥 0  ⏰ 0  🤔 0  🙁 18  🔇 0  🧙 0⠼ 67/107  🎉 46 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0⠴ 69/107  🎉 47 🫥 0  ⏰ 0  🤔 0  🙁 22  🔇 0  🧙 0⠦ 74/107  🎉 50 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0⠧ 77/107  🎉 50 🫥 0  ⏰ 0  🤔 0  🙁 27  🔇 0  🧙 0⠇ 81/107  🎉 52 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0⠏ 83/107  🎉 54 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0⠋ 87/107  🎉 58 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0⠙ 89/107  🎉 59 🫥 0  ⏰ 0  🤔 0  🙁 30  🔇 0  🧙 0⠹ 93/107  🎉 60 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0⠸ 96/107  🎉 61 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0⠼ 98/107  🎉 62 🫥 0  ⏰ 0  🤔 0  🙁 36  🔇 0  🧙 0⠴ 107/107  🎉 69 🫥 0  ⏰ 0  🤔 0  🙁 38  🔇 0  🧙 0
+28.75 mutations/second
+/Users/macbook/MUST/Softwarequality asurance & testing/Lab13/lab13-autogen/venv/lib/python3.12/site-packages/mutmut/configuration.py:189: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
+    calc.x_letter_grade__mutmut_6: survived
+    calc.x_letter_grade__mutmut_7: survived
+    calc.x_letter_grade__mutmut_8: survived
+    calc.x_letter_grade__mutmut_11: survived
+    calc.x_letter_grade__mutmut_12: survived
+    calc.x_letter_grade__mutmut_15: survived
+    calc.x_letter_grade__mutmut_19: survived
+    calc.x_gpa__mutmut_2: survived
+    calc.x_gpa__mutmut_3: survived
+    calc.x_gpa__mutmut_4: survived
+    calc.x_gpa__mutmut_5: survived
+    calc.x_scholarship__mutmut_9: survived
+    calc.x_scholarship__mutmut_10: survived
+    calc.x_scholarship__mutmut_11: survived
+    calc.x_scholarship__mutmut_12: survived
+    calc.x_scholarship__mutmut_21: survived
+    calc.x_scholarship__mutmut_23: survived
+    calc.x_scholarship__mutmut_26: survived
+    calc.x_total_score__mutmut_6: survived
+    calc.x_total_score__mutmut_7: survived
+    calc.x_total_score__mutmut_8: survived
+    calc.x_total_score__mutmut_9: survived
+    calc.x_total_score__mutmut_10: survived
+    calc.x_total_score__mutmut_13: survived
+    calc.x_total_score__mutmut_14: survived
+    calc.x_total_score__mutmut_15: survived
+    calc.x_total_score__mutmut_16: survived
+    calc.x_total_score__mutmut_17: survived
+    calc.x_total_score__mutmut_18: survived
+    calc.x_total_score__mutmut_30: survived
+    calc.x_total_score__mutmut_31: survived
+    calc.x_total_score__mutmut_32: survived
+    calc.x_total_score__mutmut_33: survived
+    calc.x_total_score__mutmut_37: survived
+    calc.x_total_score__mutmut_39: survived
+    calc.x_total_score__mutmut_40: survived
+    calc.x_total_score__mutmut_41: survived
+    calc.x_total_score__mutmut_42: survived
