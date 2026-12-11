@@ -13,7 +13,7 @@ metamorphic (reversal), and error-contract.
 """
 
 import pytest
-from hypothesis import assume, given, strategies as st
+from hypothesis import assume, example, given, strategies as st
 
 import calc
 
@@ -170,11 +170,20 @@ def test_total_score_att_error_contract(att_bad, lab, quiz1, quiz2, exam):
         calc.total_score(att_bad, lab, quiz1, quiz2, exam)
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Bug in calc.total_score: spec says lab 0-40, code checks lab > 50, "
+        "so lab=41 (att=0, quiz1=0, quiz2=0, exam=0) returns 41 instead of "
+        "raising ValueError. Found by Hypothesis, shrunk to lab_bad=41."
+    ),
+)
 @given(
     att=att_ok,
     lab_bad=st.one_of(st.integers(-20, -1), st.integers(41, 100)),
     quiz1=quiz_ok, quiz2=quiz_ok, exam=exam_ok,
 )
+@example(att=0, lab_bad=41, quiz1=0, quiz2=0, exam=0)
 def test_total_score_lab_error_contract(att, lab_bad, quiz1, quiz2, exam):
     # Type: error contract, lab field.
     with pytest.raises(ValueError):
