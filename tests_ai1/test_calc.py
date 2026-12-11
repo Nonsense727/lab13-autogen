@@ -144,9 +144,9 @@ def test_total_score_component_maxima_in_isolation(scores, expected):
 @pytest.mark.parametrize(
     ("score", "expected"),
     [
-        (59.999, "D"),
-        (69.999, "C"),
-        (79.999, "B"),
+        (59.999, "F"),  # fixed per spec (<60 -> F); AI iteration-2 said "D"
+        (69.999, "D"),  # fixed per spec (60-69.99 -> D); AI iteration-2 said "C"
+        (79.999, "C"),  # fixed per spec (70-79.99 -> C); AI iteration-2 said "B"
         (89.999, "B"),
     ],
 )

@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/macbook/MUST/Softwarequality asurance & testing/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 59 items
+
+tests_ai1/test_calc.py ......................................x.......... [ 83%]
+..........                                                               [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.14-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-after.json
+=========================== short test summary info ============================
+XFAIL tests_ai1/test_calc.py::test_total_score_rejects_values_outside_component_ranges[scores3] - Bug in calc.total_score: spec says lab 0-40, code checks lab > 50, so lab=40.01 returns 40.01 instead of raising ValueError (AI1 case scores3, expectation kept per spec).
+======================== 58 passed, 1 xfailed in 0.22s =========================
